@@ -1,0 +1,47 @@
+{% extends "diary/base.html" %}
+{% load diary_tags %}
+{% block title %}Calendar{% endblock %}
+{% block book_pages %}
+<section class="paper paper-left">
+  <div class="paper-content calendar-page">
+    <span class="eyebrow">YOUR DAYS, GATHERED LIKE FLOWERS</span>
+    <div class="calendar-heading">
+      <a class="month-arrow" href="?year={{ previous_month.year }}&month={{ previous_month.month }}" aria-label="Previous month">‹</a>
+      <h1 class="hand-title">{{ month_name }}</h1>
+      <a class="month-arrow" href="?year={{ next_month.year }}&month={{ next_month.month }}" aria-label="Next month">›</a>
+    </div>
+    <div class="calendar-grid calendar-weekdays">{% for day in "SMTWTFS" %}<span>{{ day }}</span>{% endfor %}</div>
+    <div class="calendar-grid calendar-days">
+      {% for week in weeks %}{% for day in week %}
+      {% with mood_entry=mood_entries|get_item:day %}
+      <div class="calendar-day {% if day.month != today.month %}outside-month{% endif %} {% if day == today %}today{% endif %}">
+        {% if day.month == today.month %}
+          {% if mood_entry %}
+            <a class="day-entry mood-{{ mood_entry.mood }}" href="{% url 'write_entry' mood_entry.pk %}" title="{{ mood_entry.title }}">{{ day.day }}<small>{{ mood_entry.get_mood_display|slice:":1" }}</small></a>
+          {% else %}<span>{{ day.day }}</span>{% endif %}
+        {% else %}<span>{{ day.day }}</span>{% endif %}
+      </div>
+      {% endwith %}
+      {% endfor %}{% endfor %}
+    </div>
+    <p class="calendar-hint">Tap a little mood sticker to revisit that day’s story.</p>
+    <span class="paper-sticker sticker-star">✦</span>
+  </div>
+</section>
+<section class="paper paper-right">
+  <div class="paper-content">
+    <span class="eyebrow">A MONTH IN MOMENTS</span>
+    <h2 class="section-title">Mood garden <span>🌷</span></h2>
+    <p class="hand-copy">Every feeling belongs here. Your calendar keeps the little weather of your heart.</p>
+    <div class="mood-legend">
+      <div><i class="mood-dot mood-happy"></i> Sunny &amp; happy</div>
+      <div><i class="mood-dot mood-calm"></i> Soft &amp; calm</div>
+      <div><i class="mood-dot mood-dreamy"></i> Dreamy thoughts</div>
+      <div><i class="mood-dot mood-curious"></i> Curious days</div>
+      <div><i class="mood-dot mood-blue"></i> Rainy feelings</div>
+    </div>
+    <a class="button glow-button" href="{% url 'write_new' %}">Add today’s page <span>✎</span></a>
+    <div class="doodle butterfly-doodle" aria-hidden="true">ʚɞ</div>
+  </div>
+</section>
+{% endblock %}

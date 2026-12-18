@@ -1,0 +1,31 @@
+{% extends "diary/base.html" %}
+{% block title %}Keepsakes{% endblock %}
+{% block book_pages %}
+<section class="paper paper-left">
+  <div class="paper-content">
+    <span class="eyebrow">PRESSED BETWEEN THESE PAGES</span>
+    <h1 class="hand-title">Keepsakes <span>♡</span></h1>
+    <p class="hand-copy">Little moments you asked the book to hold onto. Like flowers tucked into an old story.</p>
+    <div class="illustration-row keepsake-flowers" aria-hidden="true"><span>🌼</span><span>🦋</span><span>🌷</span></div>
+    <div class="scrapbook-tape"></div>
+    <div class="paper-sticker sticker-star">✦</div>
+  </div>
+</section>
+<section class="paper paper-right">
+  <div class="paper-content">
+    <span class="eyebrow">YOUR TREASURED MOMENTS</span>
+    <div class="keepsake-grid">
+      {% for entry in entries %}
+      <a class="keepsake-card" href="{% url 'write_entry' entry.pk %}">
+        <span class="photo-frame">{{ entry.get_mood_display|slice:":1" }} ✧</span>
+        <span class="keepsake-note"><strong>{{ entry.title }}</strong><small>{{ entry.entry_date|date:"M j, Y" }}</small></span>
+        <span class="tape"></span>
+      </a>
+      {% empty %}
+      <div class="empty-keepsakes"><span>🫙</span><strong>No keepsakes just yet</strong><p>Save a story as a keepsake to tuck it safely in here.</p><a class="text-link" href="{% url 'write_new' %}">Write a memory →</a></div>
+      {% endfor %}
+    </div>
+    <span class="doodle flower-doodle" aria-hidden="true">✿</span>
+  </div>
+</section>
+{% endblock %}

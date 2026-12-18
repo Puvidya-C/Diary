@@ -1,0 +1,33 @@
+{% extends "diary/base.html" %}
+{% block title %}My Pages{% endblock %}
+{% block book_pages %}
+<section class="paper paper-left">
+  <div class="paper-content">
+    <span class="eyebrow">EVERY STORY HAS A PLACE HERE</span>
+    <h1 class="hand-title">My pages <span>✎</span></h1>
+    <p class="hand-copy">Little chapters from your days, pressed gently into this book. Open any page to keep writing.</p>
+    <a class="button glow-button" href="{% url 'write_new' %}">Start a new story <span>✧</span></a>
+    <div class="illustration-row" aria-hidden="true"><span>📖</span><span>🌿</span><span>✒️</span></div>
+    <span class="paper-sticker sticker-heart">♡</span>
+    <div class="scrapbook-tape"></div>
+  </div>
+</section>
+<section class="paper paper-right">
+  <div class="paper-content">
+    <span class="eyebrow">YOUR STORY COLLECTION</span>
+    <h2 class="section-title">Pages to revisit <span>✧</span></h2>
+    <div class="entry-list all-entries">
+      {% for entry in entries %}
+      <a class="entry-row" href="{% url 'write_entry' entry.pk %}">
+        <span class="entry-mood mood-{{ entry.mood }}">{{ entry.get_mood_display|slice:":1" }}</span>
+        <span class="entry-summary"><strong>{{ entry.title }}</strong><small>{{ entry.entry_date|date:"M j, Y" }} · {{ entry.pages.count }} pages</small></span>
+        <span class="entry-arrow">↗</span>
+      </a>
+      {% empty %}
+      <p class="empty-note">No pages yet. Your next little story can start right now.</p>
+      {% endfor %}
+    </div>
+    <span class="doodle flower-doodle" aria-hidden="true">✿</span>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "diary/base.html" %}
+{% block title %}Write{% endblock %}
+{% block book_pages %}
+<section class="paper paper-left writer-paper">
+  <div class="paper-content">
+    <div class="writer-topline">
+      <span class="eyebrow">A FRESH PAGE</span>
+      <span class="save-state" id="save-state"><i></i> <span>Ready when you are</span></span>
+    </div>
+    <label class="sr-only" for="entry-title">Diary title</label>
+    <input id="entry-title" class="title-input hand-title" maxlength="180" placeholder="Give this story a name…" value="{% if entry %}{{ entry.title }}{% endif %}">
+    <div class="date-row"><span>DATE</span><input id="entry-date" type="date" value="{% if entry %}{{ entry.entry_date|date:'Y-m-d' }}{% else %}{{ today|date:'Y-m-d' }}{% endif %}"></div>
+    <div class="page-writing-wrap">
+      <div class="page-writing" id="left-writing" contenteditable="true" role="textbox" aria-label="Write on the left diary page" data-placeholder="Dear diary, today I…"></div>
+    </div>
+    <span class="page-number" id="left-page-number">1</span>
+    <div class="paper-sticker sticker-heart">♡</div>
+  </div>
+</section>
+<section class="paper paper-right writer-paper">
+  <div class="paper-content">
+    <div class="writer-topline">
+      <span class="eyebrow">LET YOUR THOUGHTS WANDER</span>
+      <label class="mood-picker">Mood <select id="entry-mood">
+        <option value="dreamy">🌙 Dreamy</option><option value="happy">☀️ Happy</option><option value="calm">🍃 Calm</option><option value="curious">🦋 Curious</option><option value="tired">☁️ Tired</option><option value="blue">💧 A little blue</option>
+      </select></label>
+    </div>
+    <div class="page-writing-wrap second-writing-wrap">
+      <div class="page-writing" id="right-writing" contenteditable="true" role="textbox" aria-label="Write on the right diary page" data-placeholder="And then, a little more…"></div>
+    </div>
+    <span class="page-number" id="right-page-number">2</span>
+    <div class="writer-controls">
+      <button class="soft-button" id="previous-spread" type="button" disabled>← Previous</button>
+      <span class="spread-indicator" id="spread-indicator">1 — 2</span>
+      <button class="soft-button" id="next-spread" type="button">Next →</button>
+    </div>
+    <div class="writer-bottom">
+      <label class="keepsake-toggle"><input type="checkbox" id="entry-keepsake" {% if entry and entry.is_keepsake %}checked{% endif %}><span>♡</span> Keep as a keepsake</label>
+      <div class="writer-actions">
+        {% if entry %}<button class="delete-link" id="delete-entry" type="button">Delete</button>{% endif %}
+        <button class="button glow-button" id="save-entry" type="button">Save this story <span>✧</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+{{ entry_json|json_script:"entry-data" }}
+<script>
+  window.diaryWriter = {
+    entryId: {% if entry %}{{ entry.pk }}{% else %}null{% endif %},
+    createUrl: "{% url 'entry_collection' %}",
+    detailBase: "/api/entries/"
+  };
+</script>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "diary/base.html" %}
+{% block title %}Home{% endblock %}
+{% block book_pages %}
+<section class="paper paper-left">
+  <div class="paper-content">
+    <span class="eyebrow">YOUR LITTLE CORNER OF THE WORLD</span>
+    <h1 class="hand-title typing-title">Welcome to your<br><span>Moonpetal Diary</span></h1>
+    <p class="hand-copy">A quiet place to gather your thoughts, tuck away bright little moments, and let your imagination wander.</p>
+    <div class="illustration-row" aria-hidden="true"><span>🌷</span><span>✨</span><span>🦋</span><span>🌼</span><span>✨</span></div>
+    <a class="button glow-button" href="{% url 'write_new' %}">Write a new page <span>✎</span></a>
+    <div class="mood-analytics">
+      <div class="mood-ring" style="--mood-pie: {{ mood_pie }}" aria-label="Mood distribution chart"><span>{{ entry_count }}</span></div>
+      <div class="mood-bars" aria-label="Mood count bar chart">
+        {% for bar in mood_bars %}
+        <div class="mood-bar-row" title="{{ bar.label }}: {{ bar.count }}"><span>{{ bar.emoji }}</span><i style="--bar-color: {{ bar.color }}; --bar-fill: {{ bar.width }}%"></i></div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="paper-sticker sticker-heart">♡</div>
+    <div class="paper-sticker sticker-star">✦</div>
+  </div>
+</section>
+<section class="paper paper-right">
+  <div class="paper-content">
+    <span class="eyebrow">YOUR STORY SO FAR</span>
+    <h2 class="section-title">Little keepsakes <span>✧</span></h2>
+    <div class="stats-grid">
+      <div class="stat-card"><span class="stat-icon">📖</span><strong>{{ entry_count }}</strong><small>little stories</small></div>
+      <div class="stat-card"><span class="stat-icon">🌸</span><strong>{{ keepsake_count }}</strong><small>keepsakes</small></div>
+      <div class="stat-card"><span class="stat-icon">🪶</span><strong>{{ page_count }}</strong><small>pages written</small></div>
+    </div>
+    <h3 class="subheading">Recently remembered</h3>
+    <div class="entry-list">
+      {% for entry in entries %}
+      <a class="entry-row" href="{% url 'write_entry' entry.pk %}">
+        <span class="entry-mood">{{ entry.get_mood_display|slice:":1" }}</span>
+        <span class="entry-summary"><strong>{{ entry.title }}</strong><small>{{ entry.entry_date|date:"M j, Y" }}</small></span>
+        <span class="entry-arrow">↗</span>
+      </a>
+      {% empty %}
+      <p class="empty-note">Your first little story is waiting to be written.</p>
+      {% endfor %}
+    </div>
+    <a class="text-link" href="{% url 'keepsakes' %}">See all keepsakes <span>→</span></a>
+    <span class="doodle flower-doodle" aria-hidden="true">✿</span>
+  </div>
+</section>
+{% endblock %}

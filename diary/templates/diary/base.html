@@ -1,0 +1,73 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251d">
+  <title>{% block title %}My Diary{% endblock %} · Moonpetal Diary</title>
+  <link rel="stylesheet" href="{% static 'diary/css/diary.css' %}?v=1">
+  <script defer src="{% static 'diary/js/diary.js' %}?v=1"></script>
+</head>
+<body>
+  <form hidden>{% csrf_token %}</form>
+  <div class="sky" aria-hidden="true">
+    <div class="sunset"></div><div class="moon"></div>
+    <div class="pixel-cloud cloud-one"></div><div class="pixel-cloud cloud-two"></div>
+    <div class="shooting-star star-one"></div><div class="shooting-star star-two"></div>
+    <div class="falling-leaves" aria-hidden="true"><i>🍂</i><i>🍁</i><i>🍂</i><i>🍁</i></div>
+    <div class="starfield">✦　·　✧　　·　✦　 ·　✧　✦　 ·　✧</div>
+    <div class="fireflies"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="mountains"></div><div class="river"></div>
+  </div>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="{% url 'home' %}" aria-label="Moonpetal Diary home">
+        <span class="brand-icon">✿</span><span>Moonpetal <em>Diary</em></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+        <a href="{% url 'pages' %}" class="{% if request.resolver_match.url_name == 'pages' or request.resolver_match.url_name == 'write_new' or request.resolver_match.url_name == 'write_entry' %}active{% endif %}">My Pages</a>
+        <a href="{% url 'calendar' %}" class="{% if request.resolver_match.url_name == 'calendar' %}active{% endif %}">Calendar</a>
+        <a href="{% url 'keepsakes' %}" class="{% if request.resolver_match.url_name == 'keepsakes' %}active{% endif %}">Keepsakes</a>
+        <a href="{% url 'settings' %}" class="{% if request.resolver_match.url_name == 'settings' %}active{% endif %}">Settings</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle day and night theme" title="Day / night">☾</button>
+        <a class="button button-small" href="{% url 'write_new' %}"><span>＋</span> New entry</a>
+      </div>
+    </header>
+
+    <main class="book-scene">
+      <div class="book-frame" id="book-frame">
+        <div class="book-edge" aria-hidden="true"></div>
+        <div class="book-open">
+          <div class="spine" aria-hidden="true"></div>
+          <div class="book-pages" id="book-pages">
+            {% block book_pages %}{% endblock %}
+          </div>
+          <div class="book-tools">
+            <span class="cat" aria-label="A little diary cat">=^･ω･^=</span>
+            <span class="feather" aria-hidden="true">🪶</span>
+            <span class="inkwell" aria-hidden="true">◉</span>
+          </div>
+        </div>
+      </div>
+      <div class="book-caption"><span>✦</span> a little book for your big feelings <span>✦</span></div>
+    </main>
+    <footer class="site-footer">
+      <span>Made of moonlight, memories &amp; a little magic</span>
+      <a href="{% url 'settings' %}">Animation settings</a>
+    </footer>
+  </div>
+  <div class="opening-overlay" id="opening-overlay" aria-hidden="true">
+    <button class="cover-book" id="open-book" type="button" aria-label="Open My Diary">
+      <span class="cover-gilt"><span class="cover-star">✦</span><strong>MY<br>DIARY</strong><small>little stories, kept close</small><span class="cover-press">❀</span></span>
+      <span class="cover-hinge"></span>
+    </button>
+    <p>tap the cover to open your storybook</p>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

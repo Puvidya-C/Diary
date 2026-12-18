@@ -1,0 +1,23 @@
+{% extends "diary/base.html" %}
+{% block title %}Settings{% endblock %}
+{% block book_pages %}
+<section class="paper paper-left">
+  <div class="paper-content">
+    <span class="eyebrow">MAKE THIS LITTLE WORLD YOURS</span>
+    <h1 class="hand-title">A few preferences <span>⚙</span></h1>
+    <p class="hand-copy">Tune the atmosphere to feel just right. Your choices are saved on this device.</p>
+    <div class="settings-illustration" aria-hidden="true"><span>🪄</span><span>🌙</span><span>✨</span></div>
+    <span class="paper-sticker sticker-heart">♡</span>
+  </div>
+</section>
+<section class="paper paper-right">
+  <div class="paper-content settings-list">
+    <span class="eyebrow">YOUR DIARY, YOUR WAY</span>
+    <label class="setting-row"><span class="setting-icon">✨</span><span><strong>Magical animations</strong><small>Floating fireflies, sparkles and page turns</small></span><input class="switch" type="checkbox" id="animations-setting" checked><i></i></label>
+    <label class="setting-row"><span class="setting-icon">🌗</span><span><strong>Day &amp; night</strong><small>Change the mood of the forest</small></span><input class="switch" type="checkbox" id="night-setting" checked><i></i></label>
+    <label class="setting-row"><span class="setting-icon">🔔</span><span><strong>Page-turn sound</strong><small>A tiny paper-flutter when pages turn</small></span><input class="switch" type="checkbox" id="sound-setting"><i></i></label>
+    <div class="settings-note">Your diary is stored in this app’s SQLite database. Preferences stay in this browser.</div>
+    <span class="doodle butterfly-doodle" aria-hidden="true">ʚɞ</span>
+  </div>
+</section>
+{% endblock %}
